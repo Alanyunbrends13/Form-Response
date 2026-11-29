@@ -14,4 +14,6 @@ public interface ResponseRepository extends MongoRepository<Response, String> {
     void deleteByFormId(String formId);
 
     Optional<Response> findByCodigo(String codigo);
+
+    Optional<Response> findByFormIdAndCodigo(String formId, String codigo);
 }

@@ -12,4 +12,6 @@ public interface FormRepository extends MongoRepository<Form, String> {
     List<Form> findByTituloIgnoraCase(String titulo);
 
     Optional<Form> findByCodigo(String codigo);
+
+    Optional<Form> deleteByCodigo(String codigo);
 }
