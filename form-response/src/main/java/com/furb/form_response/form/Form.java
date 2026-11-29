@@ -15,11 +15,26 @@ public class Form {
     private String descricao;
     private List<Question> perguntas;
 
-    public String getId() { return id; }
-    public String getTitulo() { return titulo; }
-    public void setTitulo(String titulo) { this.titulo = titulo; }
-    public String getDescricao() { return descricao; }
-    public void setDescricao(String descricao) { this.descricao = descricao; }
-    public List<Question> getPerguntas() { return perguntas; }
-    public void setPerguntas(List<Question> perguntas) { this.perguntas = perguntas; }
+    public String getId() 
+    { 
+        return id; 
+    }
+
+    public String getTitulo() { 
+        return titulo; }
+        
+    public void setTitulo(String titulo) { 
+        this.titulo = titulo; }
+
+    public String getDescricao() { 
+        return descricao; }
+
+    public void setDescricao(String descricao) { 
+        this.descricao = descricao; }
+
+    public List<Question> getPerguntas() { 
+        return perguntas; }
+        
+    public void setPerguntas(List<Question> perguntas) { 
+        this.perguntas = perguntas; }
 }
