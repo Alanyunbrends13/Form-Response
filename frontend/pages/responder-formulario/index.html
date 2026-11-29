@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responder Formulário | FormFlex</title>
+    <link rel="stylesheet" href="../../shared/css/base.css">
+    <link rel="stylesheet" href="responder-formulario.css">
+</head>
+<body>
+    <header id="navbar"></header>
+
+    <main class="container narrow">
+        <section class="card form-header">
+            <span class="form-code" id="form-code"></span>
+            <h1 class="page-title" id="form-title">Carregando formulário...</h1>
+            <p class="page-subtitle" id="form-description"></p>
+            <p class="required-hint"><span class="required-mark">*</span> Indica pergunta obrigatória</p>
+        </section>
+
+        <div id="editing-info" class="alert alert-warning hidden"></div>
+
+        <form id="answer-form" class="hidden" novalidate>
+            <div id="question-container"></div>
+
+            <div id="validation-summary" class="alert alert-error hidden"></div>
+
+            <div class="form-actions">
+                <a class="btn btn-secondary" id="cancel-link" href="../formularios/index.html">Cancelar</a>
+                <button type="submit" class="btn btn-primary" id="submit-button">Enviar</button>
+            </div>
+        </form>
+    </main>
+
+    <script src="../../shared/js/api.js"></script>
+    <script src="../../shared/js/ui.js"></script>
+    <script src="../../shared/js/question-types.js"></script>
+    <script src="responder-formulario.js"></script>
+</body>
+</html>

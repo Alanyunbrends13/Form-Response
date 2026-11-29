@@ -1,0 +1,84 @@
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.question-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: question;
+}
+
+.question-item {
+    counter-increment: question;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #fafafa;
+}
+
+.question-item::before {
+    content: "Pergunta " counter(question);
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.question-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.question-text {
+    flex: 3 1 260px;
+}
+
+.question-type {
+    flex: 1 1 160px;
+}
+
+.question-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.question-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.form-errors-list {
+    margin: 0;
+    padding-left: 20px;
+}

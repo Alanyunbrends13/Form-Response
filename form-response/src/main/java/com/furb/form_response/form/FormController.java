@@ -32,7 +32,7 @@ public class FormController {
     // GET /forms/buscar?titulo=...
     @GetMapping("/buscar")
     public List<Form> buscarPorTitulo(@RequestParam String titulo) {
-        return formRepository.findByTituloIgnoreCase(titulo);
+        return formRepository.findByTituloContainingIgnoreCase(titulo);
     }
 
     @GetMapping("/{id}")

@@ -1,0 +1,22 @@
+.search-input {
+    flex: 1 1 260px;
+    width: auto;
+}
+
+.new-form-button {
+    margin-left: auto;
+}
+
+.actions-header {
+    text-align: right !important;
+}
+
+.form-code {
+    font-family: Consolas, "Courier New", monospace;
+    white-space: nowrap;
+}
+
+.form-description {
+    color: var(--color-muted);
+    max-width: 320px;
+}

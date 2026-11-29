@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -66,6 +67,24 @@ public class ResponseController {
 
         return ResponseEntity.ok(responseRepository.save(response));       
 
+    }
+
+    // Atualiza as respostas de um Response existente, mantendo id, código e formulário
+    @PutMapping ("/{id}")
+    public ResponseEntity<?> atualizarResponse(@PathVariable String id, @RequestBody ResponseRequest responseRequest){
+        if (responseRequest.respostas() == null || responseRequest.respostas().isEmpty()) {
+            return ResponseEntity.badRequest().body("As respostas são obrigatórias.");
+        }
+
+        return responseRepository.findById(id)
+                .map(response -> {
+                    response.setRespostas(responseRequest.respostas());
+                    if (responseRequest.dataHoraResposta() != null) {
+                        response.setDataHoraResposta(responseRequest.dataHoraResposta());
+                    }
+                    return ResponseEntity.ok(responseRepository.save(response));
+                })
+                .orElse(ResponseEntity.notFound().build());
     }
 
     // Deleta pelo ID do Response

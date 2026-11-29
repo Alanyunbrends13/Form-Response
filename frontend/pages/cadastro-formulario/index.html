@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Formulário | FormFlex</title>
+    <link rel="stylesheet" href="../../shared/css/base.css">
+    <link rel="stylesheet" href="cadastro-formulario.css">
+</head>
+<body>
+    <header id="navbar"></header>
+
+    <main class="container">
+        <h1 class="page-title" id="page-title">Novo formulário</h1>
+        <p class="page-subtitle" id="page-subtitle">Informe o título, a descrição e as perguntas do formulário.</p>
+
+        <div id="responses-warning" class="alert alert-warning hidden"></div>
+
+        <form id="form-editor" novalidate>
+            <section class="card">
+                <div class="field">
+                    <label class="field-label" for="titulo">Título <span class="required-mark">*</span></label>
+                    <input class="input" type="text" id="titulo" name="titulo" maxlength="150">
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="descricao">Descrição <span class="required-mark">*</span></label>
+                    <textarea class="input" id="descricao" name="descricao" rows="3"></textarea>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="section-header">
+                    <h2 class="section-title">Perguntas</h2>
+                    <button type="button" class="btn btn-secondary" id="add-question">+ Adicionar pergunta</button>
+                </div>
+
+                <ol id="question-list" class="question-list"></ol>
+                <p id="no-questions" class="empty-state">Nenhuma pergunta adicionada.</p>
+            </section>
+
+            <div id="form-errors" class="alert alert-error hidden"></div>
+
+            <div class="form-actions">
+                <a class="btn btn-secondary" href="../formularios/index.html">Cancelar</a>
+                <button type="submit" class="btn btn-primary" id="save-button">Salvar formulário</button>
+            </div>
+        </form>
+    </main>
+
+    <template id="question-template">
+        <li class="question-item">
+            <div class="question-row">
+                <div class="field question-text">
+                    <label class="field-label">Pergunta</label>
+                    <input class="input" type="text" data-field="pergunta" placeholder="Digite a pergunta">
+                </div>
+
+                <div class="field question-type">
+                    <label class="field-label">Tipo</label>
+                    <select class="input" data-field="tipo"></select>
+                </div>
+            </div>
+
+            <div class="question-footer">
+                <label class="checkbox-option">
+                    <input type="checkbox" data-field="obrigatoria">
+                    Obrigatória
+                </label>
+
+                <div class="question-buttons">
+                    <button type="button" class="btn btn-secondary btn-small" data-action="move-up" title="Mover para cima">↑</button>
+                    <button type="button" class="btn btn-secondary btn-small" data-action="move-down" title="Mover para baixo">↓</button>
+                    <button type="button" class="btn btn-danger btn-small" data-action="remove">Remover</button>
+                </div>
+            </div>
+        </li>
+    </template>
+
+    <script src="../../shared/js/api.js"></script>
+    <script src="../../shared/js/ui.js"></script>
+    <script src="../../shared/js/question-types.js"></script>
+    <script src="cadastro-formulario.js"></script>
+</body>
+</html>
