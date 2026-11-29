@@ -8,8 +8,6 @@ import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Service;
 
-import com.furb.form_response.contador.Contador;
-
 @Service
 public class GeradorSequencia {
 

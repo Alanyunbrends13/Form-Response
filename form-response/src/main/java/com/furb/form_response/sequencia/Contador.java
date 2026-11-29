@@ -1,4 +1,4 @@
-package com.furb.form_response.contador;
+package com.furb.form_response.sequencia;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
