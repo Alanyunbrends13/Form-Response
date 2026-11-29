@@ -10,9 +10,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController 
+@RestController
 @RequestMapping("/forms")
 public class FormController {
 
@@ -22,26 +23,16 @@ public class FormController {
         this.formRepository = formRepository;
     }
 
-    public FormRepository getFormRepository() {
-        return formRepository;
-    }
-
     // Lista todos os formulários
-    @GetMapping 
-    public List<Form> listarForns(){
+    @GetMapping
+    public List<Form> listarForms() {
         return formRepository.findAll();
     }
 
-    @GetMapping 
-    public List<Form> buscarPorTitulo(String titulo){
-        return formRepository.findByTituloIgnoraCase(titulo);
-    }
-
-    @GetMapping("/{codigo}")
-    public ResponseEntity<Form> buscarPorCodigo(@PathVariable String codigo) {
-        return formRepository.findByCodigo(codigo)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    // GET /forms/buscar?titulo=...
+    @GetMapping("/buscar")
+    public List<Form> buscarPorTitulo(@RequestParam String titulo) {
+        return formRepository.findByTituloIgnoreCase(titulo);
     }
 
     @GetMapping("/{id}")
@@ -51,17 +42,20 @@ public class FormController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @PostMapping // request é baseado na Classe, ao invés de uma classe Request
-    public ResponseEntity<?> cadastrar(@RequestBody FormRequest formRequest){
+    @GetMapping("/codigo/{codigo}")
+    public ResponseEntity<Form> buscarPorCodigo(@PathVariable String codigo) {
+        return formRepository.findByCodigo(codigo)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
 
-        Form form = new Form();
-
-        if(formRequest.titulo() == null || formRequest.titulo().isEmpty() ||
-           formRequest.descricao() == null || formRequest.descricao().isEmpty() ||
-           formRequest.perguntas() == null || formRequest.perguntas().isEmpty()) {
+    @PostMapping
+    public ResponseEntity<?> cadastrar(@RequestBody FormRequest formRequest) {
+        if (isBlank(formRequest.titulo()) || isBlank(formRequest.descricao()) || isEmpty(formRequest.perguntas())) {
             return ResponseEntity.badRequest().body("Todos os campos são obrigatórios.");
         }
 
+        Form form = new Form();
         form.setTitulo(formRequest.titulo());
         form.setDescricao(formRequest.descricao());
         form.setPerguntas(formRequest.perguntas());
@@ -69,53 +63,51 @@ public class FormController {
         return ResponseEntity.ok(formRepository.save(form));
     }
 
-    // Deletar formulário pelo Código
-    @DeleteMapping("/{codigo}")
-    public ResponseEntity<?> deletarPorCodigo(@PathVariable String codigo) {
-        formRepository.deleteByCodigo(codigo);
-        return ResponseEntity.ok().build();
+    @PutMapping("/{id}")
+    public ResponseEntity<Form> atualizarPorId(@PathVariable String id, @RequestBody FormRequest formRequest) {
+        return formRepository.findById(id)
+                .map(form -> ResponseEntity.ok(aplicarAlteracoes(form, formRequest)))
+                .orElse(ResponseEntity.notFound().build());
     }
 
-    @DeleteMapping("{id}")
-    public ResponseEntity<?> deletarPorId(@PathVariable String id) {
+    @PutMapping("/codigo/{codigo}")
+    public ResponseEntity<Form> atualizarPorCodigo(@PathVariable String codigo, @RequestBody FormRequest formRequest) {
+        return formRepository.findByCodigo(codigo)
+                .map(form -> ResponseEntity.ok(aplicarAlteracoes(form, formRequest)))
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletarPorId(@PathVariable String id) {
         formRepository.deleteById(id);
         return ResponseEntity.ok().build();
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<?> atualizarFormulario(@PathVariable String id, @RequestBody FormRequest formRequest) {
-        return formRepository.findById(id)
-                .map(form -> {
-                    if (formRequest.titulo() != null && !formRequest.titulo().isEmpty()) {
-                        form.setTitulo(formRequest.titulo());
-                    }
-                    if (formRequest.descricao() != null && !formRequest.descricao().isEmpty()) {
-                        form.setDescricao(formRequest.descricao());
-                    }
-                    if (formRequest.perguntas() != null && !formRequest.perguntas().isEmpty()) {
-                        form.setPerguntas(formRequest.perguntas());
-                    }
-                    return ResponseEntity.ok(formRepository.save(form));
-                })
-                .orElse(ResponseEntity.notFound().build());
+    @DeleteMapping("/codigo/{codigo}")
+    public ResponseEntity<Void> deletarPorCodigo(@PathVariable String codigo) {
+        formRepository.deleteByCodigo(codigo);
+        return ResponseEntity.ok().build();
     }
 
-    @PutMapping ("/{codigo}")
-    public ResponseEntity<?> atualizarFormularioPorCodigo(@PathVariable String codigo, @RequestBody FormRequest formRequest) {
-        return formRepository.findByCodigo(codigo)
-                .map(form -> {
-                    if (formRequest.titulo() != null && !formRequest.titulo().isEmpty()) {
-                        form.setTitulo(formRequest.titulo());
-                    }
-                    if (formRequest.descricao() != null && !formRequest.descricao().isEmpty()) {
-                        form.setDescricao(formRequest.descricao());
-                    }
-                    if (formRequest.perguntas() != null && !formRequest.perguntas().isEmpty()) {
-                        form.setPerguntas(formRequest.perguntas());
-                    }
-                    return ResponseEntity.ok(formRepository.save(form));
-                })
-                .orElse(ResponseEntity.notFound().build());
+    // Atualiza apenas os campos informados na requisição
+    private Form aplicarAlteracoes(Form form, FormRequest formRequest) {
+        if (!isBlank(formRequest.titulo())) {
+            form.setTitulo(formRequest.titulo());
+        }
+        if (!isBlank(formRequest.descricao())) {
+            form.setDescricao(formRequest.descricao());
+        }
+        if (!isEmpty(formRequest.perguntas())) {
+            form.setPerguntas(formRequest.perguntas());
+        }
+        return formRepository.save(form);
     }
 
+    private static boolean isBlank(String valor) {
+        return valor == null || valor.isBlank();
+    }
+
+    private static boolean isEmpty(List<?> lista) {
+        return lista == null || lista.isEmpty();
+    }
 }

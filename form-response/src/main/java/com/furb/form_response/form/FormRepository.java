@@ -9,7 +9,7 @@ import org.springframework.data.mongodb.repository.MongoRepository;
  * FormRepository
  */
 public interface FormRepository extends MongoRepository<Form, String> {
-    List<Form> findByTituloIgnoraCase(String titulo);
+    List<Form> findByTituloIgnoreCase(String titulo);
 
     Optional<Form> findByCodigo(String codigo);
 
