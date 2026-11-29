@@ -1,6 +1,7 @@
 package com.furb.form_response.form;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.mongodb.repository.MongoRepository;
 
@@ -9,4 +10,6 @@ import org.springframework.data.mongodb.repository.MongoRepository;
  */
 public interface FormRepository extends MongoRepository<Form, String> {
     List<Form> findByTituloIgnoraCase(String titulo);
+
+    Optional<Form> findByCodigo(String codigo);
 }
