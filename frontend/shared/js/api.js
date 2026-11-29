@@ -2,7 +2,18 @@
  * Cliente HTTP da API form-response.
  * Centraliza todas as chamadas ao backend para que as telas não conheçam URLs.
  */
-const API_BASE_URL = "http://localhost:8080";
+const FALLBACK_API_URL = "http://localhost:8080";
+
+/**
+ * Quando a página é servida pelo backend (http://<IP>:<porta>/), a API está na mesma origem.
+ * Aberta direto do disco (file://), usa o endereço local padrão.
+ */
+function resolveApiBaseUrl() {
+    const isServedOverHttp = window.location.protocol.startsWith("http");
+    return isServedOverHttp ? window.location.origin : FALLBACK_API_URL;
+}
+
+const API_BASE_URL = resolveApiBaseUrl();
 
 const HTTP_NOT_FOUND = 404;
 
