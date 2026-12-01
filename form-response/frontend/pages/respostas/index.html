@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Respostas | FormFlex</title>
+    <link rel="stylesheet" href="../../shared/css/base.css">
+    <link rel="stylesheet" href="respostas.css">
+</head>
+<body>
+    <header id="navbar"></header>
+
+    <main class="container">
+        <h1 class="page-title">Respostas</h1>
+        <p class="page-subtitle">Filtre pelo código do formulário para ver, editar ou remover as respostas enviadas.</p>
+
+        <section class="card">
+            <form id="filter-form" class="toolbar">
+                <input class="input code-input" type="text" id="form-code" list="form-code-options"
+                       placeholder="Código do formulário (ex.: FRM-000001)" autocomplete="off">
+                <datalist id="form-code-options"></datalist>
+                <button type="submit" class="btn btn-primary">Filtrar</button>
+            </form>
+        </section>
+
+        <section id="form-summary" class="card hidden">
+            <div class="summary-header">
+                <div>
+                    <span class="summary-code" id="summary-code"></span>
+                    <h2 class="summary-title" id="summary-title"></h2>
+                    <p class="summary-description" id="summary-description"></p>
+                </div>
+                <div class="summary-actions">
+                    <span class="badge" id="summary-count"></span>
+                    <a class="btn btn-primary btn-small" id="new-response-link" href="#">Nova resposta</a>
+                    <button type="button" class="btn btn-danger btn-small" id="delete-all-button">Excluir todas</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="responses-section" class="card hidden">
+            <div class="table-wrapper">
+                <table class="table responses-table">
+                    <thead id="responses-head"></thead>
+                    <tbody id="responses-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <div id="responses-status"></div>
+    </main>
+
+    <script src="../../shared/js/api.js"></script>
+    <script src="../../shared/js/ui.js"></script>
+    <script src="../../shared/js/question-types.js"></script>
+    <script src="respostas.js"></script>
+</body>
+</html>

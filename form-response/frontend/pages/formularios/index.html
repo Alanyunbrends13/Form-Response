@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulários | FormFlex</title>
+    <link rel="stylesheet" href="../../shared/css/base.css">
+    <link rel="stylesheet" href="formularios.css">
+</head>
+<body>
+    <header id="navbar"></header>
+
+    <main class="container">
+        <h1 class="page-title">Formulários</h1>
+        <p class="page-subtitle">Pesquise, edite, responda ou remova os formulários cadastrados.</p>
+
+        <section class="card">
+            <form id="search-form" class="toolbar">
+                <input class="input search-input" type="search" id="search-title" placeholder="Pesquisar pelo título...">
+                <button type="submit" class="btn btn-primary">Pesquisar</button>
+                <button type="button" class="btn btn-secondary" id="clear-search">Limpar</button>
+                <a class="btn btn-secondary new-form-button" href="../cadastro-formulario/index.html">+ Novo formulário</a>
+            </form>
+
+            <div class="table-wrapper">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Título</th>
+                            <th>Descrição</th>
+                            <th>Perguntas</th>
+                            <th class="actions-header">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="form-table-body"></tbody>
+                </table>
+            </div>
+            <div id="form-list-status"></div>
+        </section>
+    </main>
+
+    <script src="../../shared/js/api.js"></script>
+    <script src="../../shared/js/ui.js"></script>
+    <script src="formularios.js"></script>
+</body>
+</html>

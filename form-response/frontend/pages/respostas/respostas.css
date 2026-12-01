@@ -1,0 +1,60 @@
+.code-input {
+    flex: 1 1 260px;
+    width: auto;
+}
+
+.summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.summary-code,
+.response-code {
+    font-family: Consolas, "Courier New", monospace;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+.summary-title {
+    margin: 2px 0 4px;
+}
+
+.summary-description {
+    margin: 0;
+    color: var(--color-muted);
+}
+
+.summary-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.responses-table th {
+    text-transform: none;
+    min-width: 140px;
+}
+
+.responses-table .answer-empty {
+    color: var(--color-muted);
+}
+
+.responses-table .sticky-actions {
+    position: sticky;
+    right: 0;
+    background: var(--color-surface);
+}
+
+.responses-table th.sticky-actions {
+    background: var(--color-background);
+    text-align: right;
+}
+
+.date-cell {
+    white-space: nowrap;
+}
